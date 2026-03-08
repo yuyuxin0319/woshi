@@ -1,0 +1,78 @@
+03.08 11:38
+/* ==== 全局样式 ==== */
+* { box-sizing: border-box; }
+body { margin:0; padding:0; width:100vw; height:100vh; background:#f9f9f9; font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; overflow:hidden; }
+.iphone { width:100%; height:100%; position:relative; overflow:hidden; }
+.screen { width:100%; height:100%; position:absolute; top:0; left:0; background:#f9f9f9; background-size:cover; background-position:center; transition:.3s; }
+.hidden { transform:translateX(100%); opacity:0; pointer-events:none; }
+.active { transform:translateX(0); opacity:1; pointer-events:auto; }
+/* 主屏幕样式 */
+.top-area { display:flex; flex-direction:column; align-items:center; padding-top:20px; gap:8px; }
+.avatar { width:80px; height:80px; background:#fff; border-radius:50%; box-shadow:0 4px 10px rgba(0,0,0,.1); display:flex; align-items:center; justify-content:center; font-size:40px; overflow:hidden; }
+.bg-strip { width:85%; height:90px; background:linear-gradient(135deg,#ff9a9e 0,#fecfef 100%); border-radius:20px; display:flex; align-items:center; justify-content:center; font-size:45px; color:#fff; font-weight:700; text-shadow:2px 2px 5px rgba(0,0,0,.3); overflow:hidden; }
+.mixed-layout { display:flex; padding:10px 20px; gap:12px; margin-top:5px; }
+.layout-col { flex:1; display:flex; flex-direction:column; gap:10px; }
+.apps-2x2 { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; }
+.app-icon-small { display:flex; flex-direction:column; align-items:center; gap:5px; cursor:pointer; }
+.icon-box-small { width:100%; aspect-ratio:1/1; border-radius:14px; display:flex; justify-content:center; align-items:center; font-size:28px; box-shadow:0 2px 8px rgba(0,0,0,.08); overflow:hidden; background:#fff; }
+.icon-label-small { font-size:12px; color:#333; font-weight:600; }
+.widget-wrapper { display:flex; flex-direction:column; align-items:center; gap:6px; cursor:pointer; }
+.widget-box { width:100%; aspect-ratio:1/1; border-radius:22px; background:#fff; box-shadow:0 4px 12px rgba(0,0,0,.1); overflow:hidden; }
+.widget-label { font-size:13px; color:#333; font-weight:700; }
+.dock { position:absolute; bottom:30px; left:20px; right:20px; height:90px; background:rgba(255,255,255,.6); backdrop-filter:blur(15px); border-radius:30px; display:flex; justify-content:space-around; align-items:center; }
+.dock-icon { width:60px; height:60px; border-radius:15px; display:flex; justify-content:center; align-items:center; font-size:35px; overflow:hidden; }
+.app-header { height:80px; background:rgba(255,255,255,.9); backdrop-filter:blur(10px); display:flex; align-items:flex-end; padding:0 20px 15px; position:sticky; top:0; z-index:10; }
+.back-btn { font-size:16px; color:#ff9a9e; cursor:pointer; font-weight:700; }
+.app-title { flex:1; text-align:center; font-size:18px; font-weight:700; margin-right:30px; }
+.content { padding:20px; }
+.btn { width:100%; padding:15px; background:#ff9a9e; color:#fff; border:none; border-radius:12px; font-weight:700; margin-bottom:10px; }
+.gallery-toolbar { display:flex; justify-content:space-between; padding:10px 20px; background:#fff; border-bottom:1px solid #eee; }
+.gallery-toolbar button { border:none; border-radius:8px; padding:8px 14px; font-weight:700; }
+.btn-blue { background:#007aff; color:#fff; }
+.btn-red { background:#ff3b30; color:#fff; }
+.btn-green { background:#4cd964; color:#fff; }
+.photo-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:3px; }
+.photo-item { aspect-ratio:1/1; background:#eee; background-size:cover; background-position:center; position:relative; cursor:pointer; }
+.photo-item.selected::after { content:'✓'; position:absolute; top:5px; right:5px; width:20px; height:20px; background:#007aff; color:#fff; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:12px; }
+.photo-detail { position:fixed; top:0; left:0; width:100%; height:100%; background:#000; z-index:999; display:flex; flex-direction:column; }
+.detail-head { padding:40px 20px 10px; display:flex; justify-content:space-between; color:#fff; align-items:center; }
+.detail-back { font-size:16px; cursor:pointer; color:#ff9a9e; }
+.detail-select { font-size:16px; cursor:pointer; color:#ff9a9e; }
+.detail-time { text-align:center; color:#fff; margin:10px 0; font-size:16px; }
+.detail-img { flex:1; display:flex; align-items:center; justify-content:center; }
+.detail-img img { max-width:90%; max-height:70%; object-fit:contain; }
+.detail-bar { display:flex; justify-content:space-around; padding:20px; background:#1c1c1e; }
+.detail-btn { color:#fff; font-size:12px; display:flex; flex-direction:column; align-items:center; gap:5px; cursor:pointer; }
+/* 微信专用样式 */
+.wx-tab { display:flex; height:50px; background:#f7f7f7; border-top:1px solid #ddd; position:absolute; bottom:0; left:0; right:0; }
+.wx-tab-item { flex:1; text-align:center; font-size:12px; padding:8px 0; color:#666; cursor:pointer; }
+.wx-tab-item.active { color:#07c160; font-weight:700; }
+.wx-list { position:absolute; top:80px; bottom:50px; left:0; right:0; overflow-y:auto; background:#f9f9f9; }
+.wx-item { display:flex; padding:12px; border-bottom:1px solid #f0f0f0; align-items:center; background:#fff; cursor:pointer; }
+.wx-avatar { width:50px; height:50px; border-radius:8px; background:#ddd; background-size:cover; cursor:pointer; }
+.wx-name { margin-left:12px; font-size:16px; flex:1; }
+.wx-add { position:absolute; right:20px; top:30px; background:#07c160; color:#fff; border:none; border-radius:8px; padding:6px 10px; font-size:12px; z-index:20; }
+.wx-login { display:flex; flex-direction:column; justify-content:center; align-items:center; height:100%; background:#f9f9f9; padding:20px; }
+.wx-login input { width:80%; padding:12px; margin:10px; border:1px solid #ddd; border-radius:8px; }
+.wx-login button { padding:12px 30px; background:#07c160; color:#fff; border:none; border-radius:8px; font-weight:700; }
+.request-item { display:flex; justify-content:space-between; align-items:center; padding:8px; border-bottom:1px solid #f0f0f0; background:#fff; }
+.request-item button { margin-left:10px; padding:5px 10px; border:none; border-radius:5px; background:#07c160; color:#fff; }
+/* 聊天页面 */
+#wx-page-chat { display:flex; flex-direction:column; background:#ededed; top:80px; bottom:0; left:0; right:0; position:absolute; overflow:hidden; }
+#chatBox { flex:1; padding:10px; overflow-y:auto; display:flex; flex-direction:column; }
+.message { max-width:70%; margin-bottom:12px; position:relative; clear:both; }
+.message-left { align-self:flex-start; float:left; }
+.message-right { align-self:flex-end; float:right; }
+.bubble { padding:8px 12px; border-radius:18px; position:relative; word-wrap:break-word; font-size:15px; line-height:1.4; }
+.bubble-left { background-color:#fff; border:1px solid #e5e5e5; margin-left:8px; }
+.bubble-right { background-color:#07c160; color:#fff; margin-right:8px; }
+.bubble-left::before { content:''; position:absolute; left:-8px; top:10px; width:0; height:0; border-top:6px solid transparent; border-bottom:6px solid transparent; border-right:8px solid #fff; filter:drop-shadow(-1px 1px 1px rgba(0,0,0,0.05)); }
+.bubble-right::after { content:''; position:absolute; right:-8px; top:10px; width:0; height:0; border-top:6px solid transparent; border-bottom:6px solid transparent; border-left:8px solid #07c160; }
+.system-message { text-align:center; font-size:12px; color:#999; margin:10px 0; align-self:center; }
+.floating-layer { position:fixed; top:0; left:0; width:100%; height:100%; background:#fff; z-index:200; overflow-y:auto; }
+.hidden { display:none !important; }
+.my-avatars { display:flex; gap:8px; padding:10px; background:#fff; border-bottom:1px solid #eee; overflow-x:auto; }
+.my-avatar { width:40px; height:40px; border-radius:50%; background-size:cover; cursor:pointer; border:2px solid transparent; }
+.my-avatar.active { border-color:#ff9a9e; }
+.heart-popup { position:fixed; top:50%; left:50%; transform:translate(-50%,-50%); background:#fff; padding:20px; border-radius:12px; box-shadow:0 0 20px rgba(0,0,0,.3); z-index:999; width:80%; }
+.heart-hide { display:none; }
